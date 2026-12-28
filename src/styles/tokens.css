@@ -1,0 +1,70 @@
+:root {
+  /* Reference palette */
+  --ref-espresso: #281509;
+  --ref-lavender: #9e9caa;
+  --ref-taupe: #978e7f;
+  --ref-sand: #e3d9c4;
+  --ref-cream: #ebe4d4;
+  --ref-ivory: #f2efe5;
+  --ref-mushroom: #a39888;
+
+  /* Semantic colors */
+  --canvas: var(--ref-ivory);
+  --surface: #faf7ef;
+  --surface-muted: var(--ref-cream);
+  --ink: var(--ref-espresso);
+  --ink-muted: #554a3b;
+  --line: var(--ref-sand);
+  --line-strong: var(--ref-taupe);
+  --action: var(--ref-espresso);
+  --action-hover: #442b1a;
+  --on-action: var(--ref-ivory);
+  --focus: #59402b;
+  --positive-ink: #285744;
+  --positive-bg: #e3eee6;
+  --attention-ink: #694916;
+  --attention-bg: #f5e7c7;
+  --critical-ink: #843c32;
+  --critical-bg: #f7e3df;
+
+  /* Typography and spacing */
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --type-xs: 0.75rem;
+  --type-sm: 0.875rem;
+  --type-base: 1rem;
+  --type-lg: 1.125rem;
+  --type-xl: 1.375rem;
+  --type-2xl: 1.75rem;
+  --type-display: clamp(2.5rem, 6vw, 4.75rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-panel: 0 2px 5px rgb(40 21 9 / 6%);
+  --content-width: 72rem;
+}
+
+/* Tailwind utilities use the same tokens as the component styles. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-action: var(--action);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+}
+
+@theme {
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 64rem;
+}
