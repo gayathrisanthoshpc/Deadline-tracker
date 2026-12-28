@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Local environment and configuration
+.env
+.env.*
+*.local
+.firebase/
+.firebaserc.local
+firebase.local.json
+*-service-account*.json
+
+# Logs and generated test output
+logs/
+*.log
+coverage/
+test-results/
+playwright-report/
+
+# Editor and operating system files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
