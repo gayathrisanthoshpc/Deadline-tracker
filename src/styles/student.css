@@ -229,6 +229,79 @@
     margin-top: var(--space-4);
   }
 
+  .timetable-viewer {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .timetable-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-width) solid var(--line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .timetable-image[hidden] {
+    display: none;
+  }
+
+  .timetable-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(72rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    overflow: auto;
+  }
+
+  .timetable-dialog::backdrop {
+    background: rgb(40 21 9 / 65%);
+  }
+
+  .timetable-dialog-header,
+  .timetable-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .timetable-dialog-header {
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+
+  .timetable-dialog-header h2 {
+    font-family: var(--font-display);
+    font-size: var(--type-xl);
+  }
+
+  .timetable-dialog-scroll {
+    max-height: 70vh;
+    overflow: auto;
+    border: var(--border-width) solid var(--line);
+  }
+
+  .timetable-dialog-image {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .timetable-dialog-image[hidden] {
+    display: none;
+  }
+
   .deadline-preview-items {
     display: grid;
     gap: var(--space-3);

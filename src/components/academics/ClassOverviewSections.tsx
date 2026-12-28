@@ -3,6 +3,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { EmptyState, ErrorState, LoadingState } from '../ui/StateMessage'
 import type { AcademicResource } from '../../features/academics/useAcademicResource'
 import type { DeadlinePreview, TimetableReference } from '../../features/academics/types'
+import { TimetableImageViewer } from './TimetableImageViewer'
 
 type ResourceProps<T> = {
   resource: AcademicResource<T>
@@ -20,8 +21,12 @@ export function TimetableSection({ resource, retry }: ResourceProps<TimetableRef
         {resource.state === 'error' && (
           <ErrorState title="Couldn’t load the timetable" action={<Button variant="secondary" onClick={retry}>Try again</Button>} />
         )}
-        {resource.state === 'ready' && (resource.data ? (
-          <EmptyState title="Timetable viewer" description="The timetable view will be available here." />
+        {resource.state === 'ready' && (resource.data?.imageUrl.trim() ? (
+          <TimetableImageViewer
+            key={resource.data.imageUrl}
+            imageUrl={resource.data.imageUrl}
+            description={resource.data.description || 'Class timetable'}
+          />
         ) : (
           <EmptyState
             title="No timetable available"
