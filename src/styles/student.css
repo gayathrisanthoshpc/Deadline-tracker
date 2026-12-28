@@ -1,0 +1,269 @@
+@layer components {
+  .student-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .student-skip {
+    position: fixed;
+    z-index: 10;
+    top: var(--space-2);
+    left: var(--space-2);
+    transform: translateY(-200%);
+    padding: var(--space-3) var(--space-4);
+    background: var(--action);
+    color: var(--on-action);
+    border-radius: var(--radius-sm);
+  }
+
+  .student-skip:focus {
+    transform: translateY(0);
+  }
+
+  .student-header {
+    background: var(--surface);
+    border-bottom: var(--border-width) solid var(--line-strong);
+  }
+
+  .student-masthead,
+  .student-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .student-masthead {
+    min-height: 4.5rem;
+    justify-content: space-between;
+    padding-block: var(--space-2);
+    column-gap: var(--space-4);
+  }
+
+  .student-brand {
+    min-height: 2.75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .student-wordmark {
+    font-family: var(--font-display);
+    font-size: var(--type-xl);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  .student-brand-name {
+    border-left: var(--border-width) solid var(--line-strong);
+    padding-left: var(--space-3);
+    font-size: var(--type-sm);
+    font-weight: 600;
+  }
+
+  .student-nav-label,
+  .student-nav-link {
+    color: var(--ink-muted);
+    font-size: var(--type-sm);
+    font-weight: 600;
+  }
+
+  .student-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .student-main {
+    flex: 1;
+  }
+
+  .student-main:focus {
+    outline: none;
+  }
+
+  .student-intro,
+  .student-class-space {
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .student-intro {
+    border-bottom: var(--border-width) solid var(--line-strong);
+  }
+
+  .student-eyebrow {
+    color: var(--ink-muted);
+    font-size: var(--type-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .student-intro h1,
+  .student-class-space h1 {
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--type-display);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+
+  .student-lead {
+    max-width: 37rem;
+    margin-top: var(--space-3);
+    color: var(--ink-muted);
+    font-size: var(--type-lg);
+    line-height: 1.55;
+  }
+
+  .student-classes {
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .class-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .class-option {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--line-strong);
+    border-top: 4px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .class-option--b {
+    border-top-color: var(--ref-lavender);
+  }
+
+  .class-option:hover {
+    border-color: var(--ink-muted);
+    background: var(--surface-muted);
+  }
+
+  .class-option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    min-height: 1.75rem;
+  }
+
+  .class-option h3 {
+    margin-top: var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .class-option p,
+  .student-storage-note,
+  .class-space-card p {
+    color: var(--ink-muted);
+    font-size: var(--type-sm);
+  }
+
+  .class-option p {
+    margin-top: var(--space-2);
+  }
+
+  .class-option-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: var(--border-width) solid var(--line);
+    font-size: var(--type-sm);
+    font-weight: 650;
+  }
+
+  .student-arrow {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+
+  .student-storage-note {
+    margin-top: var(--space-4);
+  }
+
+  .class-space-card {
+    max-width: 42rem;
+    margin-top: var(--space-6);
+  }
+
+  .class-space-card h2 {
+    font-family: var(--font-display);
+    font-size: var(--type-xl);
+    font-weight: 500;
+  }
+
+  .class-space-card p {
+    margin-top: var(--space-2);
+  }
+
+  .student-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    margin-top: var(--space-3);
+    color: var(--ink);
+    font-size: var(--type-sm);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .student-footer {
+    padding-block: var(--space-4);
+    border-top: var(--border-width) solid var(--line-strong);
+    color: var(--ink-muted);
+    font-size: var(--type-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .student-intro,
+    .student-class-space {
+      padding-block: var(--space-8) var(--space-7);
+    }
+
+    .class-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .class-option {
+      padding: var(--space-6);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .student-intro,
+    .student-class-space {
+      padding-block: var(--space-8) var(--space-7);
+    }
+
+    .student-classes {
+      padding-block: var(--space-7) var(--space-8);
+    }
+  }
+}
