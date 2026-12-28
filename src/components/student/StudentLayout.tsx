@@ -28,7 +28,7 @@ export function StudentLayout({ children, mainRef, inClass }: StudentLayoutProps
           </a>
           <nav aria-label="Student navigation">
             {inClass ? (
-              <a className="student-nav-link" href="#/">Switch class</a>
+              <a className="student-nav-link" href="#/">Student home</a>
             ) : (
               <span className="student-nav-label">Student home</span>
             )}

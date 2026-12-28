@@ -172,8 +172,7 @@
   }
 
   .class-option p,
-  .student-storage-note,
-  .class-space-card p {
+  .student-storage-note {
     color: var(--ink-muted);
     font-size: var(--type-sm);
   }
@@ -205,19 +204,41 @@
     margin-top: var(--space-4);
   }
 
-  .class-space-card {
-    max-width: 42rem;
-    margin-top: var(--space-6);
+  .student-class-space {
+    border-bottom: var(--border-width) solid var(--line-strong);
   }
 
-  .class-space-card h2 {
-    font-family: var(--font-display);
-    font-size: var(--type-xl);
-    font-weight: 500;
+  .class-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
   }
 
-  .class-space-card p {
-    margin-top: var(--space-2);
+  .class-overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .class-overview-section {
+    min-width: 0;
+  }
+
+  .class-overview-content {
+    margin-top: var(--space-4);
+  }
+
+  .deadline-preview-items {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .deadline-preview-items li {
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
   }
 
   .student-text-link {
@@ -264,6 +285,12 @@
 
     .student-classes {
       padding-block: var(--space-7) var(--space-8);
+    }
+
+    .class-overview-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-7);
+      padding-top: var(--space-7);
     }
   }
 }
