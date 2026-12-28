@@ -3,22 +3,26 @@ import { StudentLayout } from './components/student/StudentLayout'
 import { useClassNavigation } from './features/classes/useClassNavigation'
 import { ClassSpacePage } from './pages/ClassSpacePage'
 import { StudentHomePage } from './pages/StudentHomePage'
+import { DeadlineDetailsPage } from './pages/DeadlineDetailsPage'
 
 function App() {
-  const { currentClass, lastClass, saved } = useClassNavigation()
+  const { currentClass, deadlineId, lastClass, saved } = useClassNavigation()
   const mainRef = useRef<HTMLElement>(null)
-  const previousClass = useRef(currentClass)
+  const route = `${currentClass ?? ''}/${deadlineId ?? ''}`
+  const previousRoute = useRef(route)
 
   useEffect(() => {
-    if (previousClass.current !== currentClass) {
+    if (previousRoute.current !== route) {
       mainRef.current?.focus()
-      previousClass.current = currentClass
+      previousRoute.current = route
     }
-  }, [currentClass])
+  }, [route])
 
   return (
     <StudentLayout mainRef={mainRef} inClass={currentClass !== null}>
-      {currentClass ? (
+      {currentClass && deadlineId ? (
+        <DeadlineDetailsPage studentClass={currentClass} />
+      ) : currentClass ? (
         <ClassSpacePage studentClass={currentClass} saved={saved} />
       ) : (
         <StudentHomePage lastClass={lastClass} />

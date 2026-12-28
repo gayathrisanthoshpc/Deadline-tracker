@@ -1,9 +1,13 @@
+import { useEffect, useState } from 'react'
+import { deadlinesForClass } from '../../features/academics/deadlineDates'
+import type { StudentClass } from '../../features/classes/classSelection'
 import { Button } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
 import { EmptyState, ErrorState, LoadingState } from '../ui/StateMessage'
 import type { AcademicResource } from '../../features/academics/useAcademicResource'
 import type { DeadlinePreview, TimetableReference } from '../../features/academics/types'
 import { TimetableImageViewer } from './TimetableImageViewer'
+import { DeadlineCard } from './DeadlineCard'
 
 type ResourceProps<T> = {
   resource: AcademicResource<T>
@@ -38,25 +42,36 @@ export function TimetableSection({ resource, retry }: ResourceProps<TimetableRef
   )
 }
 
-export function UpcomingDeadlinesSection({ resource, retry }: ResourceProps<readonly DeadlinePreview[]>) {
+export function UpcomingDeadlinesSection({ resource, retry, classId }: ResourceProps<readonly DeadlinePreview[]> & { classId: StudentClass }) {
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    let timer = window.setTimeout(tick, 60_000 - Date.now() % 60_000)
+    function tick() {
+      setNow(Date.now())
+      timer = window.setTimeout(tick, 60_000 - Date.now() % 60_000)
+    }
+    return () => window.clearTimeout(timer)
+  }, [])
+  const deadlines = resource.state === 'ready' ? deadlinesForClass(resource.data, classId, now) : []
+
   return (
     <section className="class-overview-section" aria-labelledby="deadlines-heading">
       <SectionHeading>
-        <span id="deadlines-heading">Upcoming deadlines</span>
+        <span id="deadlines-heading">Deadlines</span>
       </SectionHeading>
       <div className="class-overview-content deadline-preview-list">
         {resource.state === 'loading' && <LoadingState label="Loading deadlines" />}
         {resource.state === 'error' && (
           <ErrorState title="Couldn’t load deadlines" action={<Button variant="secondary" onClick={retry}>Try again</Button>} />
         )}
-        {resource.state === 'ready' && (resource.data.length ? (
+        {resource.state === 'ready' && (deadlines.length ? (
           <ul className="deadline-preview-items">
-            {resource.data.map((deadline) => <li key={deadline.id}>{deadline.title}</li>)}
+            {deadlines.map((deadline) => <li key={deadline.id}><DeadlineCard deadline={deadline} classId={classId} now={now} /></li>)}
           </ul>
         ) : (
           <EmptyState
-            title="No upcoming deadlines"
-            description="Upcoming deadlines for this class will appear here."
+            title="No deadlines available"
+            description="Deadlines for this class will appear here when they have been added."
           />
         ))}
       </div>

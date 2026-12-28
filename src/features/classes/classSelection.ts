@@ -17,8 +17,22 @@ export function classUrl(studentClass: StudentClass) {
 }
 
 export function classFromHash(hash: string): StudentClass | null {
-  const match = /^#\/class\/(it-a|it-b)$/.exec(hash)
+  const match = /^#\/class\/(it-a|it-b)(?:\/deadline\/[^/]+)?$/.exec(hash)
   return match && isStudentClass(match[1]) ? match[1] : null
+}
+
+export function deadlineUrl(studentClass: StudentClass, id: string) {
+  return `${classUrl(studentClass)}/deadline/${encodeURIComponent(id)}`
+}
+
+export function deadlineIdFromHash(hash: string): string | null {
+  const match = /^#\/class\/(?:it-a|it-b)\/deadline\/([^/]+)$/.exec(hash)
+  if (!match) return null
+  try {
+    return decodeURIComponent(match[1]) || null
+  } catch {
+    return null
+  }
 }
 
 export function readSelectedClass(): StudentClass | null {

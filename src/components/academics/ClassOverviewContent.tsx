@@ -10,7 +10,7 @@ export function ClassOverviewContent({ classId, source }: { classId: StudentClas
   return (
     <div className="class-overview-grid">
       <TimetableSection resource={timetable.resource} retry={timetable.retry} />
-      <UpcomingDeadlinesSection resource={deadlines.resource} retry={deadlines.retry} />
+      <UpcomingDeadlinesSection resource={deadlines.resource} retry={deadlines.retry} classId={classId} />
     </div>
   )
 }

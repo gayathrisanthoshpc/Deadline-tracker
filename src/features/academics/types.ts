@@ -10,9 +10,15 @@ export type TimetableReference = {
 export type DeadlinePreview = {
   id: string
   title: string
+  targetClasses: readonly StudentClass[]
+  category?: string
+  dueDate?: string
+  dueTime?: string
+  creator?: string
 }
 
 export type AcademicDataSource = {
   getTimetable: (classId: StudentClass) => Promise<TimetableReference | null>
+  // Includes overdue records so they remain visible until archival is implemented.
   getUpcomingDeadlines: (classId: StudentClass) => Promise<readonly DeadlinePreview[]>
 }
