@@ -8,4 +8,7 @@ export const mockAcademicData: AcademicDataSource = {
   async getUpcomingDeadlines() {
     return []
   },
+  async getDeadline() {
+    return null
+  },
 }

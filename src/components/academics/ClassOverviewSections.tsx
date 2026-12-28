@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
 import { deadlinesForClass } from '../../features/academics/deadlineDates'
+import { useDeadlineNow } from '../../features/academics/useDeadlineNow'
 import type { StudentClass } from '../../features/classes/classSelection'
 import { Button } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -43,15 +43,7 @@ export function TimetableSection({ resource, retry }: ResourceProps<TimetableRef
 }
 
 export function UpcomingDeadlinesSection({ resource, retry, classId }: ResourceProps<readonly DeadlinePreview[]> & { classId: StudentClass }) {
-  const [now, setNow] = useState(Date.now)
-  useEffect(() => {
-    let timer = window.setTimeout(tick, 60_000 - Date.now() % 60_000)
-    function tick() {
-      setNow(Date.now())
-      timer = window.setTimeout(tick, 60_000 - Date.now() % 60_000)
-    }
-    return () => window.clearTimeout(timer)
-  }, [])
+  const now = useDeadlineNow()
   const deadlines = resource.state === 'ready' ? deadlinesForClass(resource.data, classId, now) : []
 
   return (

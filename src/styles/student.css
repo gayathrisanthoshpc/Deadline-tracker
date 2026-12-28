@@ -351,6 +351,61 @@
     overflow-wrap: anywhere;
   }
 
+  .deadline-details {
+    max-width: 48rem;
+    padding-block: var(--space-5) var(--space-8);
+    overflow-wrap: anywhere;
+  }
+
+  .deadline-details h1 {
+    margin-block: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--type-display);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+
+  .deadline-details-header,
+  .deadline-details-meta,
+  .deadline-details-section {
+    padding-block: var(--space-5);
+    border-bottom: var(--border-width) solid var(--line-strong);
+  }
+
+  .deadline-details-section h2 {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--type-xl);
+    font-weight: 500;
+  }
+
+  .deadline-description {
+    white-space: pre-wrap;
+  }
+
+  .attachment-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .attachment-item {
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .attachment-name {
+    font-weight: 650;
+  }
+
+  .attachment-meta,
+  .attachment-new-tab {
+    color: var(--ink-muted);
+    font-size: var(--type-sm);
+  }
+
   .student-text-link {
     display: inline-flex;
     align-items: center;

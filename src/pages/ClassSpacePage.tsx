@@ -1,15 +1,16 @@
 import { ClassOverviewContent } from '../components/academics/ClassOverviewContent'
 import { ArrowIcon } from '../components/student/ArrowIcon'
-import { mockAcademicData } from '../features/academics/mockAcademicData'
+import type { AcademicDataSource } from '../features/academics/types'
 import { classNames, classUrl } from '../features/classes/classSelection'
 import type { StudentClass } from '../features/classes/classSelection'
 
 type ClassSpacePageProps = {
   studentClass: StudentClass
   saved: boolean
+  source: AcademicDataSource
 }
 
-export function ClassSpacePage({ studentClass, saved }: ClassSpacePageProps) {
+export function ClassSpacePage({ studentClass, saved, source }: ClassSpacePageProps) {
   const otherClass = studentClass === 'it-a' ? 'it-b' : 'it-a'
 
   return (
@@ -25,7 +26,7 @@ export function ClassSpacePage({ studentClass, saved }: ClassSpacePageProps) {
         </div>
         {!saved && <p className="student-storage-note" role="status">Your browser couldn’t save this selection for your next visit.</p>}
       </header>
-      <ClassOverviewContent key={studentClass} classId={studentClass} source={mockAcademicData} />
+      <ClassOverviewContent key={studentClass} classId={studentClass} source={source} />
     </div>
   )
 }
