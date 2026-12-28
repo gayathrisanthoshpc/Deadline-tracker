@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isAdminFor(classId) {
+      return isAdmin()
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin'
+        && classId in get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.classIds;
+    }
+
+    function validClassId(classId) {
+      return classId == 'IT_A' || classId == 'IT_B';
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /classes/{classId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdminFor(classId);
+
+      match /timetable/{entryId} {
+        allow read: if signedIn();
+        allow create, update, delete: if isAdminFor(classId);
+      }
+    }
+
+    match /deadlines/{deadlineId} {
+      allow read: if signedIn();
+      allow create: if isAdminFor(request.resource.data.classId)
+        && validClassId(request.resource.data.classId)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 5000
+        && request.resource.data.deadlineType in ['assignment', 'exam', 'project', 'other']
+        && request.resource.data.dueDate is timestamp
+        && request.resource.data.attachments is list
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.isArchived == false
+        && request.resource.data.archivedAt == null
+        && request.resource.data.keys().hasOnly([
+          'title', 'description', 'classId', 'deadlineType', 'dueDate',
+          'createdAt', 'updatedAt', 'createdBy', 'attachments', 'isArchived', 'archivedAt'
+        ]);
+      allow update: if isAdminFor(resource.data.classId)
+        && isAdminFor(request.resource.data.classId)
+        && request.resource.data.classId in ['IT_A', 'IT_B']
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdminFor(resource.data.classId);
+
+      match /completions/{studentUid} {
+        allow read: if signedIn() && (request.auth.uid == studentUid || isAdminFor(get(/databases/$(database)/documents/deadlines/$(deadlineId)).data.classId));
+        allow create, update: if signedIn()
+          && request.auth.uid == studentUid
+          && request.resource.data.studentUid == request.auth.uid
+          && request.resource.data.isCompleted is bool
+          && request.resource.data.keys().hasOnly(['studentUid', 'isCompleted', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if signedIn() && (request.auth.uid == studentUid || isAdminFor(get(/databases/$(database)/documents/deadlines/$(deadlineId)).data.classId));
+      }
+    }
+
+    match /anonymousResponses/{responseId} {
+      allow create: if signedIn()
+        && validClassId(request.resource.data.classId)
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 3000
+        && (request.resource.data.deadlineId == null
+          || (request.resource.data.deadlineId is string
+            && exists(/databases/$(database)/documents/deadlines/$(request.resource.data.deadlineId))
+            && get(/databases/$(database)/documents/deadlines/$(request.resource.data.deadlineId)).data.classId == request.resource.data.classId))
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly(['classId', 'deadlineId', 'message', 'createdAt']);
+      allow read: if isAdminFor(resource.data.classId);
+      allow update, delete: if false;
+    }
+  }
+}
