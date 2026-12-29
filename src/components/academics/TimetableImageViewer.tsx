@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../ui/Button'
-import { ErrorState, LoadingState } from '../ui/StateMessage'
+import { ResourceRegion } from '../ui/ResourceRegion'
 
 type TimetableImageViewerProps = {
   imageUrl: string
@@ -38,15 +38,9 @@ export function TimetableImageViewer({ imageUrl, description }: TimetableImageVi
   }
 
   return (
-    <div className="timetable-viewer">
-      {imageState === 'loading' && <LoadingState label="Loading timetable image" />}
-      {imageState === 'error' && (
-        <ErrorState
-          title="Couldn’t load the timetable image"
-          description="Check your connection and try again."
-          action={<Button variant="secondary" onClick={retry}>Try again</Button>}
-        />
-      )}
+    <ResourceRegion label="Timetable image" state={imageState === 'loaded' ? 'ready' : imageState} onRetry={retry}
+      className="timetable-viewer" loadingLabel="Loading timetable image"
+      errorTitle="Couldn’t load the timetable image" errorDescription="Check your connection and try again.">
       {imageState !== 'error' && (
         <img
           key={attempt}
@@ -88,30 +82,28 @@ export function TimetableImageViewer({ imageUrl, description }: TimetableImageVi
           </div>
         </div>
         <div className="timetable-dialog-scroll" tabIndex={0} aria-label="Scrollable timetable image">
-          {isOpen && dialogImageState === 'loading' && <LoadingState label="Loading larger timetable image" />}
-          {isOpen && dialogImageState === 'error' && (
-            <ErrorState
-              title="Couldn’t load the larger image"
-              action={<Button variant="secondary" onClick={() => {
+          {isOpen && (
+            <ResourceRegion label="Larger timetable image" state={dialogImageState === 'loaded' ? 'ready' : dialogImageState}
+              loadingLabel="Loading larger timetable image" errorTitle="Couldn’t load the larger image" onRetry={() => {
                 setDialogImageState('loading')
                 setDialogAttempt((previous) => previous + 1)
-              }}>Try again</Button>}
-            />
-          )}
-          {isOpen && dialogImageState !== 'error' && (
-            <img
-              key={dialogAttempt}
-              className="timetable-dialog-image"
-              hidden={dialogImageState !== 'loaded'}
-              style={actualSize ? { width: imageWidth } : undefined}
-              src={imageUrl}
-              alt={description}
-              onLoad={() => setDialogImageState('loaded')}
-              onError={() => setDialogImageState('error')}
-            />
+              }}>
+              {dialogImageState !== 'error' && (
+                <img
+                  key={dialogAttempt}
+                  className="timetable-dialog-image"
+                  hidden={dialogImageState !== 'loaded'}
+                  style={actualSize ? { width: imageWidth } : undefined}
+                  src={imageUrl}
+                  alt={description}
+                  onLoad={() => setDialogImageState('loaded')}
+                  onError={() => setDialogImageState('error')}
+                />
+              )}
+            </ResourceRegion>
           )}
         </div>
       </dialog>
-    </div>
+    </ResourceRegion>
   )
 }

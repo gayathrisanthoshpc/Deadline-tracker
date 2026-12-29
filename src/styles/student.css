@@ -80,8 +80,9 @@
     flex: 1;
   }
 
-  .student-main:focus {
-    outline: none;
+  .student-main:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -3px;
   }
 
   .student-intro,

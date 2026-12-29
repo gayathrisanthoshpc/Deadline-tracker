@@ -1,8 +1,8 @@
 import { useCallback } from 'react'
 import { AttachmentItem } from '../components/academics/AttachmentItem'
 import { Badge } from '../components/ui/Badge'
-import { Button } from '../components/ui/Button'
-import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateMessage'
+import { EmptyState } from '../components/ui/StateMessage'
+import { ResourceRegion } from '../components/ui/ResourceRegion'
 import { deadlineStatus, formatDeadlineDate } from '../features/academics/deadlineDates'
 import type { AcademicDataSource, DeadlineDetails } from '../features/academics/types'
 import { useAcademicResource } from '../features/academics/useAcademicResource'
@@ -29,15 +29,27 @@ export function DeadlineDetailsPage({ studentClass, deadlineId, source }: Deadli
       <nav aria-label="Deadline navigation">
         <a className="student-text-link" href={classUrl(studentClass)}>Back to {classNames[studentClass]} overview</a>
       </nav>
-      {resource.state === 'loading' && <><h1>Deadline details</h1><LoadingState label="Loading deadline details" /></>}
-      {resource.state === 'error' && (
-        <><h1>Deadline details</h1><ErrorState title="Couldn’t load deadline details" action={<Button variant="secondary" onClick={retry}>Try again</Button>} /></>
-      )}
-      {resource.state === 'ready' && (resource.data ? (
-        <DeadlineDetailsContent deadline={resource.data} now={now} />
-      ) : (
-        <><h1>Deadline details</h1><EmptyState title="Deadline not found" description="This deadline may have been removed or may not belong to this class." /></>
-      ))}
+      {resource.state !== 'ready' && <h1>Deadline details</h1>}
+      <ResourceRegion label="Deadline details" state={resource.state} onRetry={retry}
+        loadingLabel="Loading deadline details" errorTitle="Couldn’t load deadline details">
+          {resource.state === 'ready' && (resource.data ? (
+            <DeadlineDetailsContent deadline={resource.data} now={now} />
+          ) : (
+            <><h1>Deadline details</h1><EmptyState title="Deadline not found" description="This deadline may have been removed or may not belong to this class." /></>
+          ))}
+      </ResourceRegion>
+    </div>
+  )
+}
+
+export function InvalidDeadlinePage({ studentClass }: { studentClass: StudentClass }) {
+  return (
+    <div className="deadline-details">
+      <nav aria-label="Deadline navigation">
+        <a className="student-text-link" href={classUrl(studentClass)}>Back to {classNames[studentClass]} overview</a>
+      </nav>
+      <h1>Deadline details</h1>
+      <EmptyState title="Deadline not found" description="This deadline link is invalid." />
     </div>
   )
 }

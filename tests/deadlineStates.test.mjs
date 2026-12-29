@@ -10,6 +10,8 @@ const { UpcomingDeadlinesSection } = await server.ssrLoadModule('/src/components
 const { AttachmentItem } = await server.ssrLoadModule('/src/components/academics/AttachmentItem.tsx')
 const { attachmentUrl } = await server.ssrLoadModule('/src/features/academics/attachmentPresentation.ts')
 const { DeadlineDetailsContent } = await server.ssrLoadModule('/src/pages/DeadlineDetailsPage.tsx')
+const { ResourceRegion } = await server.ssrLoadModule('/src/components/ui/ResourceRegion.tsx')
+const { InvalidDeadlinePage } = await server.ssrLoadModule('/src/pages/DeadlineDetailsPage.tsx')
 const render = (resource) => renderToStaticMarkup(createElement(UpcomingDeadlinesSection, {
   resource, retry() {}, classId: 'it-a',
 }))
@@ -102,4 +104,23 @@ test('details show supplied information and honest missing-field states', () => 
   assert.match(html, /IT B/)
   assert.match(html, /No attachments available/)
   assert.match(html, /Not provided/)
+})
+
+test('resource regions provide a persistent focus target and announce loading and errors', () => {
+  const region = (state) => renderToStaticMarkup(createElement(ResourceRegion, {
+    label: 'Test resource', state, onRetry() {}, loadingLabel: 'Loading test resource', errorTitle: 'Could not load test resource',
+  }, 'Resource content'))
+  for (const state of ['loading', 'error', 'ready']) {
+    assert.match(region(state), /role="group" aria-label="Test resource" tabindex="-1"/)
+  }
+  assert.match(region('loading'), /role="status"/)
+  assert.match(region('error'), /role="alert"/)
+  assert.match(region('error'), /Try again/)
+  assert.doesNotMatch(region('ready'), /Test resource loaded/)
+})
+
+test('invalid deadline page offers a class-preserving return link', () => {
+  const html = renderToStaticMarkup(createElement(InvalidDeadlinePage, { studentClass: 'it-b' }))
+  assert.match(html, /Deadline not found/)
+  assert.match(html, /href="#\/class\/it-b"/)
 })

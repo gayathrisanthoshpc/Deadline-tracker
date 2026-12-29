@@ -1,9 +1,9 @@
 import { deadlinesForClass } from '../../features/academics/deadlineDates'
 import { useDeadlineNow } from '../../features/academics/useDeadlineNow'
 import type { StudentClass } from '../../features/classes/classSelection'
-import { Button } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
-import { EmptyState, ErrorState, LoadingState } from '../ui/StateMessage'
+import { EmptyState } from '../ui/StateMessage'
+import { ResourceRegion } from '../ui/ResourceRegion'
 import type { AcademicResource } from '../../features/academics/useAcademicResource'
 import type { DeadlinePreview, TimetableReference } from '../../features/academics/types'
 import { TimetableImageViewer } from './TimetableImageViewer'
@@ -21,22 +21,21 @@ export function TimetableSection({ resource, retry }: ResourceProps<TimetableRef
         <span id="timetable-heading">Class timetable</span>
       </SectionHeading>
       <div className="class-overview-content">
-        {resource.state === 'loading' && <LoadingState label="Loading timetable" />}
-        {resource.state === 'error' && (
-          <ErrorState title="Couldn’t load the timetable" action={<Button variant="secondary" onClick={retry}>Try again</Button>} />
-        )}
-        {resource.state === 'ready' && (resource.data?.imageUrl.trim() ? (
-          <TimetableImageViewer
-            key={resource.data.imageUrl}
-            imageUrl={resource.data.imageUrl}
-            description={resource.data.description || 'Class timetable'}
-          />
-        ) : (
-          <EmptyState
-            title="No timetable available"
-            description="The class timetable will appear here when it has been provided."
-          />
-        ))}
+        <ResourceRegion label="Timetable" state={resource.state} onRetry={retry}
+          loadingLabel="Loading timetable" errorTitle="Couldn’t load the timetable">
+            {resource.state === 'ready' && (resource.data?.imageUrl.trim() ? (
+              <TimetableImageViewer
+                key={resource.data.imageUrl}
+                imageUrl={resource.data.imageUrl}
+                description={resource.data.description || 'Class timetable'}
+              />
+            ) : (
+              <EmptyState
+                title="No timetable available"
+                description="The class timetable will appear here when it has been provided."
+              />
+            ))}
+        </ResourceRegion>
       </div>
     </section>
   )
@@ -52,20 +51,19 @@ export function UpcomingDeadlinesSection({ resource, retry, classId }: ResourceP
         <span id="deadlines-heading">Deadlines</span>
       </SectionHeading>
       <div className="class-overview-content deadline-preview-list">
-        {resource.state === 'loading' && <LoadingState label="Loading deadlines" />}
-        {resource.state === 'error' && (
-          <ErrorState title="Couldn’t load deadlines" action={<Button variant="secondary" onClick={retry}>Try again</Button>} />
-        )}
-        {resource.state === 'ready' && (deadlines.length ? (
-          <ul className="deadline-preview-items">
-            {deadlines.map((deadline) => <li key={deadline.id}><DeadlineCard deadline={deadline} classId={classId} now={now} /></li>)}
-          </ul>
-        ) : (
-          <EmptyState
-            title="No deadlines available"
-            description="Deadlines for this class will appear here when they have been added."
-          />
-        ))}
+        <ResourceRegion label="Deadlines" state={resource.state} onRetry={retry}
+          loadingLabel="Loading deadlines" errorTitle="Couldn’t load deadlines">
+            {resource.state === 'ready' && (deadlines.length ? (
+              <ul className="deadline-preview-items">
+                {deadlines.map((deadline) => <li key={deadline.id}><DeadlineCard deadline={deadline} classId={classId} now={now} /></li>)}
+              </ul>
+            ) : (
+              <EmptyState
+                title="No deadlines available"
+                description="Deadlines for this class will appear here when they have been added."
+              />
+            ))}
+        </ResourceRegion>
       </div>
     </section>
   )
